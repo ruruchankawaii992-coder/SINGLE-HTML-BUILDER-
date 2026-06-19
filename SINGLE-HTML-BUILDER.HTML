@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single HTML Page Builder — Portable, No-Dependency HTML Pages</title>
+<meta name="description" content="Single HTML Page Builder generates clean, self-contained HTML pages with all CSS and JS inlined. Fast prototypes, landing pages, and portable web content.">
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+/* ===== CSS CUSTOM PROPERTIES ===== */
+:root{
+  /* typography */
+  --ff-display:system-ui,-apple-system,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+  --ff-body:system-ui,-apple-system,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+  --ff-mono:'SF Mono','Cascadia Code','Consolas',monospace;
+  --fw-regular:400;
+  --fw-medium:500;
+  --fw-semibold:600;
+  --fw-bold:700;
+  --fs-xs:clamp(0.7rem,1.5vw,0.8rem);
+  --fs-sm:clamp(0.8rem,2vw,0.95rem);
+  --fs-base:clamp(0.95rem,2.5vw,1.1rem);
+  --fs-lg:clamp(1.1rem,3vw,1.35rem);
+  --fs-xl:clamp(1.5rem,4vw,2rem);
+  --fs-2xl:clamp(2rem,5.5vw,3rem);
+  --fs-3xl:clamp(2.6rem,7vw,4.2rem);
+  --lh-tight:1.15;
+  --lh-base:1.6;
+
+  /* spacing */
+  --sp-2xs:clamp(0.25rem,0.5vw,0.375rem);
+  --sp-xs:clamp(0.5rem,1vw,0.75rem);
+  --sp-sm:clamp(0.75rem,1.5vw,1rem);
+  --sp-md:clamp(1rem,2vw,1.5rem);
+  --sp-lg:clamp(1.5rem,3vw,2.5rem);
+  --sp-xl:clamp(2rem,4vw,4rem);
+  --sp-2xl:clamp(3rem,6vw,6rem);
+  --sp-3xl:clamp(4rem,8vw,8rem);
+
+  /* radii */
+  --radius-sm:6px;
+  --radius-md:12px;
+  --radius-lg:20px;
+  --radius-xl:28px;
+  --radius-full:9999px;
+
+  /* shadows */
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.14);
+  --shadow-glow:0 0 30px rgba(249,115,22,0.15);
+
+  /* transitions */
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+  --duration-fast:200ms;
+  --duration-base:350ms;
+  --duration-slow:600ms;
+}
+
+/* ===== THEME: DARK (default) ===== */
+[data-theme="dark"]{
+  --bg-primary:#0b0b1a;
+  --bg-secondary:#12122a;
+  --bg-card:#1a1a38;
+  --bg-card-hover:#222248;
+  --bg-elevated:#242450;
+  --text-primary:#e8e8f0;
+  --text-secondary:#a0a0c0;
+  --text-muted:#6b6b8a;
+  --accent:#f97316;
+  --accent-hover:#ea580c;
+  --accent-soft:rgba(249,115,22,0.12);
+  --accent-glow:rgba(249,115,22,0.20);
+  --secondary:#06b6d4;
+  --secondary-hover:#0891b2;
+  --border:rgba(255,255,255,0.06);
+  --border-light:rgba(255,255,255,0.10);
+  --code-bg:#1a1a38;
+  --overlay:rgba(0,0,0,0.6);
+  --success:#22c55e;
+  --warning:#eab308;
+  --gradient-hero:linear-gradient(160deg,#0b0b1a 0%,#12122a 40%,#1a1a38 100%);
+  --gradient-accent:linear-gradient(135deg,#f97316,#ea580c);
+  --gradient-card:linear-gradient(145deg,rgba(249,115,22,0.06),rgba(6,182,212,0.04));
+  --card-border:1px solid rgba(255,255,255,0.06);
+  --hero-glow:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(249,115,22,0.08),transparent);
+  --nav-blur:rgba(11,11,26,0.80);
+  --toggle-bg:#2a2a5a;
+}
+
+/* ===== THEME: LIGHT ===== */
+[data-theme="light"]{
+  --bg-primary:#f5f7fa;
+  --bg-secondary:#eef1f6;
+  --bg-card:#ffffff;
+  --bg-card-hover:#f0f3f8;
+  --bg-elevated:#ffffff;
+  --text-primary:#1a1a2e;
+  --text-secondary:#4a4a6a;
+  --text-muted:#8888aa;
+  --accent:#f97316;
+  --accent-hover:#ea580c;
+  --accent-soft:rgba(249,115,22,0.10);
+  --accent-glow:rgba(249,115,22,0.18);
+  --secondary:#0891b2;
+  --secondary-hover:#067a9a;
+  --border:rgba(0,0,0,0.06);
+  --border-light:rgba(0,0,0,0.10);
+  --code-bg:#f0f3f8;
+  --overlay:rgba(0,0,0,0.25);
+  --success:#16a34a;
+  --warning:#ca8a04;
+  --gradient-hero:linear-gradient(160deg,#f5f7fa 0%,#eef1f6 40%,#e8ecf4 100%);
+  --gradient-accent:linear-gradient(135deg,#f97316,#ea580c);
+  --gradient-card:linear-gradient(145deg,rgba(249,115,22,0.04),rgba(6,182,212,0.03));
+  --card-border:1px solid rgba(0,0,0,0.06);
+  --hero-glow:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(249,115,22,0.06),transparent);
+  --nav-blur:rgba(245,247,250,0.85);
+  --toggle-bg:#d0d4e0;
+}
+
+/* ===== BASE ===== */
+body{
+  font-family:var(--ff-body);
+  font-weight:var(--fw-regular);
+  font-size:var(--fs-base);
+  line-height:var(--lh-base);
+  color:var(--text-primary);
+  background:var(--bg-primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition:background var(--duration-base) var(--ease-out),color var(--duration-base) var(--ease-out);
+}
+
+/* ===== UTILITY ===== */
+.container{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 var(--sp-lg);
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.section-label{
+  display:inline-block;
+  font-size:var(--fs-xs);
+  font-weight:var(--fw-semibold);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--accent);
+  margin-bottom:var(--sp-xs);
+}
+.section-title{
+  font-family:var(--ff-display);
+  font-size:var(--fs-2xl);
+  font-weight:var(--fw-bold);
+  line-height:var(--lh-tight);
+  margin-bottom:var(--sp-sm);
+}
+.section-subtitle{
+  color:var(--text-secondary);
+  max-width:620px;
+  margin:0 auto;
+}
+section{
+  padding:var(--sp-3xl) 0;
+}
+
+/* ===== HEADER / NAV ===== */
+header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:1000;
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  background:var(--nav-blur);
+  border-bottom:1px solid var(--border);
+  transition:background var(--duration-base) var(--ease-out);
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:64px;
+  gap:var(--sp-md);
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:var(--sp-xs);
+  font-size:var(--fs-lg);
+  font-weight:var(--fw-bold);
+  text-decoration:none;
+  color:var(--text-primary);
+  white-space:nowrap;
+}
+.logo-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;height:34px;
+  border-radius:var(--radius-sm);
+  background:var(--gradient-accent);
+  color:#fff;
+  font-size:var(--fs-base);
+  font-weight:var(--fw-bold);
+  flex-shrink:0;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:var(--sp-xs);
+  list-style:none;
+}
+.nav-links a{
+  text-decoration:none;
+  color:var(--text-secondary);
+  font-size:var(--fs-sm);
+  font-weight:var(--fw-medium);
+  padding:var(--sp-2xs) var(--sp-xs);
+  border-radius:var(--radius-sm);
+  transition:color var(--duration-fast) var(--ease-out),background var(--duration-fast) var(--ease-out);
+}
+.nav-links a:hover,
+.nav-links a:focus-visible{
+  color:var(--text-primary);
+  background:var(--accent-soft);
+}
+.nav-toggle-group{
+  display:flex;
+  align-items:center;
+  gap:var(--sp-xs);
+}
+.theme-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;height:38px;
+  border:none;
+  border-radius:var(--radius-sm);
+  background:var(--bg-card);
+  color:var(--text-secondary);
+  cursor:pointer;
+  font-size:var(--fs-lg);
+  transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out);
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible{
+  background:var(--bg-card-hover);
+  color:var(--accent);
+  transform:rotate(8deg);
+}
+.mobile-menu-btn{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:38px;height:38px;
+  border:none;
+  border-radius:var(--radius-sm);
+  background:var(--bg-card);
+  color:var(--text-secondary);
+  cursor:pointer;
+  font-size:var(--fs-xl);
+  transition:background var(--duration-fast) var(--ease-out);
+}
+.mobile-menu-btn:hover{
+  background:var(--bg-card-hover);
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:var(--gradient-hero);
+  overflow:hidden;
+  padding-top:80px;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--hero-glow);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--sp-2xs);
+  padding:var(--sp-2xs) var(--sp-sm);
+  border-radius:var(--radius-full);
+  background:var(--accent-soft);
+  border:1px solid var(--border-light);
+  font-size:var(--fs-xs);
+  font-weight:var(--fw-medium);
+  color:var(--accent);
+  margin-bottom:var(--sp-lg);
+}
+.hero h1{
+  font-family:var(--ff-display);
+  font-size:var(--fs-3xl);
+  font-weight:var(--fw-bold);
+  line-height:var(--lh-tight);
+  margin-bottom:var(--sp-md);
+  position:relative;
+}
+.hero h1 .highlight{
+  background:var(--gradient-accent);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p.tagline{
+  font-size:var(--fs-lg);
+  color:var(--text-secondary);
+  max-width:640px;
+  margin:0 auto var(--sp-lg);
+  line-height:var(--lh-base);
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--sp-sm);
+  justify-content:center;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--sp-2xs);
+  padding:var(--sp-xs) var(--sp-lg);
+  border-radius:var(--radius-full);
+  font-size:var(--fs-base);
+  font-weight:var(--fw-semibold);
+  text-decoration:none;
+  cursor:pointer;
+  border:none;
+  transition:transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out),background var(--duration-fast) var(--ease-out);
+  line-height:1.4;
+}
+.btn:hover,
+.btn:focus-visible{
+  transform:translateY(-2px);
+}
+.btn:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.btn-primary{
+  background:var(--gradient-accent);
+  color:#fff;
+  box-shadow:0 4px 20px var(--accent-glow);
+}
+.btn-primary:hover{
+  box-shadow:0 6px 30px var(--accent-glow);
+}
+.btn-secondary{
+  background:var(--bg-card);
+  color:var(--text-primary);
+  border:1px solid var(--border-light);
+}
+.btn-secondary:hover{
+  background:var(--bg-card-hover);
+  border-color:var(--accent);
+}
+.hero-stats{
+  display:flex;
+  justify-content:center;
+  gap:var(--sp-xl);
+  margin-top:var(--sp-xl);
+  flex-wrap:wrap;
+  position:relative;
+}
+.stat-item{
+  text-align:center;
+}
+.stat-number{
+  font-size:var(--fs-2xl);
+  font-weight:var(--fw-bold);
+  font-family:var(--ff-display);
+  color:var(--accent);
+  line-height:1;
+}
+.stat-label{
+  font-size:var(--fs-sm);
+  color:var(--text-muted);
+  margin-top:var(--sp-2xs);
+}
+
+/* ===== ABOUT ===== */
+.about{
+  background:var(--bg-secondary);
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:var(--sp-xl);
+  align-items:center;
+  margin-top:var(--sp-lg);
+}
+.about-text p{
+  color:var(--text-secondary);
+  margin-bottom:var(--sp-md);
+}
+.about-text p:last-child{margin-bottom:0}
+.about-visual{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.code-preview{
+  background:var(--code-bg);
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  padding:var(--sp-lg);
+  font-family:var(--ff-mono);
+  font-size:var(--fs-xs);
+  line-height:1.8;
+  width:100%;
+  overflow-x:auto;
+  box-shadow:var(--shadow-lg);
+}
+.code-preview .comment{color:var(--text-muted)}
+.code-preview .tag{color:var(--accent)}
+.code-preview .attr{color:var(--secondary)}
+.code-preview .string{color:var(--success)}
+
+/* ===== FEATURES ===== */
+.features{
+  background:var(--bg-primary);
+}
+.features-header{
+  text-align:center;
+  margin-bottom:var(--sp-xl);
+}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:var(--sp-md);
+}
+.feature-card{
+  background:var(--bg-card);
+  border:var(--card-border);
+  border-radius:var(--radius-md);
+  padding:var(--sp-lg);
+  transition:transform var(--duration-base) var(--ease-out),background var(--duration-base) var(--ease-out),box-shadow var(--duration-base) var(--ease-out);
+  position:relative;
+  overflow:hidden;
+}
+.feature-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  right:0;
+  height:3px;
+  background:var(--gradient-accent);
+  opacity:0;
+  transition:opacity var(--duration-base) var(--ease-out);
+}
+.feature-card:hover{
+  transform:translateY(-4px);
+  background:var(--bg-card-hover);
+  box-shadow:var(--shadow-lg);
+}
+.feature-card:hover::before{opacity:1}
+.feature-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;height:48px;
+  border-radius:var(--radius-sm);
+  background:var(--accent-soft);
+  font-size:var(--fs-xl);
+  margin-bottom:var(--sp-sm);
+}
+.feature-card h3{
+  font-size:var(--fs-lg);
+  font-weight:var(--fw-semibold);
+  margin-bottom:var(--sp-2xs);
+}
+.feature-card p{
+  color:var(--text-secondary);
+  font-size:var(--fs-sm);
+}
+
+/* ===== HOW IT WORKS ===== */
+.how-it-works{
+  background:var(--bg-secondary);
+}
+.how-header{
+  text-align:center;
+  margin-bottom:var(--sp-xl);
+}
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:var(--sp-md);
+  counter-reset:step;
+}
+.step-card{
+  background:var(--bg-card);
+  border:var(--card-border);
+  border-radius:var(--radius-md);
+  padding:var(--sp-lg);
+  text-align:center;
+  position:relative;
+  transition:transform var(--duration-base) var(--ease-out);
+  counter-increment:step;
+}
+.step-card:hover{
+  transform:translateY(-3px);
+}
+.step-number{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;height:44px;
+  border-radius:50%;
+  background:var(--gradient-accent);
+  color:#fff;
+  font-size:var(--fs-lg);
+  font-weight:var(--fw-bold);
+  margin:0 auto var(--sp-sm);
+}
+.step-card h3{
+  font-size:var(--fs-base);
+  font-weight:var(--fw-semibold);
+  margin-bottom:var(--sp-2xs);
+}
+.step-card p{
+  font-size:var(--fs-sm);
+  color:var(--text-secondary);
+}
+.step-arrow{
+  display:none;
+  position:absolute;
+  top:50%;
+  right:-24px;
+  transform:translateY(-50%);
+  color:var(--accent);
+  font-size:var(--fs-xl);
+  opacity:0.4;
+}
+@media(min-width:900px){
+  .step-card:not(:last-child) .step-arrow{display:block}
+}
+
+/* ===== EXAMPLES ===== */
+.examples{
+  background:var(--bg-primary);
+}
+.examples-header{
+  text-align:center;
+  margin-bottom:var(--sp-xl);
+}
+.examples-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:var(--sp-lg);
+}
+.example-card{
+  background:var(--bg-card);
+  border:var(--card-border);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  transition:transform var(--duration-base) var(--ease-out),box-shadow var(--duration-base) var(--ease-out);
+}
+.example-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-lg);
+}
+.example-mockup{
+  width:100%;
+  padding:var(--sp-lg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:200px;
+  font-family:var(--ff-body);
+  position:relative;
+}
+.mockup-landing{
+  background:linear-gradient(135deg,#0f0f2a,#1a1a48);
+  color:#e0e0f0;
+}
+.mockup-landing .mockup-title{
+  font-size:var(--fs-lg);
+  font-weight:var(--fw-bold);
+  margin-bottom:var(--sp-2xs);
+}
+.mockup-landing .mockup-desc{
+  font-size:var(--fs-xs);
+  color:#a0a0c0;
+  text-align:center;
+}
+.mockup-landing .mockup-cta{
+  margin-top:var(--sp-sm);
+  padding:var(--sp-2xs) var(--sp-md);
+  background:var(--gradient-accent);
+  border:none;
+  border-radius:var(--radius-full);
+  color:#fff;
+  font-size:var(--fs-xs);
+  font-weight:var(--fw-semibold);
+  cursor:default;
+}
+.mockup-coming{
+  background:linear-gradient(135deg,#1a1a3a,#2a2a5a);
+  color:#e8e8f0;
+  text-align:center;
+}
+.mockup-coming .mockup-icon{
+  font-size:var(--fs-3xl);
+  margin-bottom:var(--sp-xs);
+}
+.mockup-coming .mockup-title{
+  font-size:var(--fs-lg);
+  font-weight:var(--fw-bold);
+}
+.mockup-coming .mockup-desc{
+  font-size:var(--fs-xs);
+  color:#a0a0c0;
+  margin-top:var(--sp-2xs);
+}
+.mockup-coming .mockup-bar{
+  margin-top:var(--sp-sm);
+  width:120px;height:4px;
+  background:rgba(255,255,255,0.1);
+  border-radius:var(--radius-full);
+  overflow:hidden;
+}
+.mockup-coming .mockup-bar-fill{
+  width:60%;
+  height:100%;
+  background:var(--gradient-accent);
+  border-radius:var(--radius-full);
+}
+.mockup-error{
+  background:linear-gradient(135deg,#2a1a1a,#3a2020);
+  color:#f0d0d0;
+  text-align:center;
+}
+.mockup-error .mockup-code{
+  font-size:var(--fs-3xl);
+  font-weight:var(--fw-bold);
+  font-family:var(--ff-display);
+  color:#f97316;
+  line-height:1;
+}
+.mockup-error .mockup-title{
+  font-size:var(--fs-base);
+  font-weight:var(--fw-semibold);
+  margin:var(--sp-xs) 0 var(--sp-2xs);
+}
+.mockup-error .mockup-desc{
+  font-size:var(--fs-xs);
+  color:#c0a0a0;
+}
+.example-card .example-body{
+  padding:var(--sp-md);
+  border-top:1px solid var(--border);
+}
+.example-body h3{
+  font-size:var(--fs-base);
+  font-weight:var(--fw-semibold);
+  margin-bottom:var(--sp-2xs);
+}
+.example-body p{
+  font-size:var(--fs-sm);
+  color:var(--text-secondary);
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{
+  background:var(--bg-secondary);
+}
+.testimonials-header{
+  text-align:center;
+  margin-bottom:var(--sp-xl);
+}
+.testimonials-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:var(--sp-md);
+}
+.testimonial-card{
+  background:var(--bg-card);
+  border:var(--card-border);
+  border-radius:var(--radius-md);
+  padding:var(--sp-lg);
+  position:relative;
+}
+.testimonial-card::before{
+  content:'\201C';
+  position:absolute;
+  top:var(--sp-sm);
+  left:var(--sp-md);
+  font-size:3.5rem;
+  line-height:1;
+  color:var(--accent);
+  opacity:0.25;
+  font-family:Georgia,serif;
+}
+.testimonial-text{
+  font-size:var(--fs-base);
+  font-style:italic;
+  color:var(--text-primary);
+  margin-bottom:var(--sp-md);
+  position:relative;
+  z-index:1;
+}
+.testimonial-author{
+  display:flex;
+  align-items:center;
+  gap:var(--sp-sm);
+}
+.testimonial-avatar{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:var(--gradient-accent);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:var(--fw-bold);
+  font-size:var(--fs-sm);
+  flex-shrink:0;
+}
+.testimonial-info .name{
+  font-weight:var(--fw-semibold);
+  font-size:var(--fs-sm);
+}
+.testimonial-info .role{
+  font-size:var(--fs-xs);
+  color:var(--text-muted);
+}
+
+/* ===== PRICING ===== */
+.pricing{
+  background:var(--bg-primary);
+}
+.pricing-header{
+  text-align:center;
+  margin-bottom:var(--sp-xl);
+}
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:var(--sp-md);
+  align-items:start;
+}
+.pricing-card{
+  background:var(--bg-card);
+  border:var(--card-border);
+  border-radius:var(--radius-md);
+  padding:var(--sp-lg);
+  text-align:center;
+  transition:transform var(--duration-base) var(--ease-out),box-shadow var(--duration-base) var(--ease-out);
+  position:relative;
+}
+.pricing-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-lg);
+}
+.pricing-card.featured{
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent),var(--shadow-lg);
+  transform:scale(1.03);
+  z-index:2;
+}
+.pricing-card.featured:hover{
+  transform:scale(1.03) translateY(-3px);
+}
+.pricing-badge{
+  display:inline-block;
+  padding:var(--sp-2xs) var(--sp-sm);
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:var(--fs-xs);
+  font-weight:var(--fw-semibold);
+  border-radius:var(--radius-full);
+  margin-bottom:var(--sp-md);
+}
+.pricing-card h3{
+  font-size:var(--fs-xl);
+  font-weight:var(--fw-bold);
+  margin-bottom:var(--sp-2xs);
+}
+.pricing-price{
+  font-size:var(--fs-3xl);
+  font-weight:var(--fw-bold);
+  color:var(--text-primary);
+  font-family:var(--ff-display);
+}
+.pricing-price span{
+  font-size:var(--fs-base);
+  font-weight:var(--fw-regular);
+  color:var(--text-muted);
+}
+.pricing-desc{
+  font-size:var(--fs-sm);
+  color:var(--text-secondary);
+  margin:var(--sp-xs) 0 var(--sp-md);
+}
+.pricing-features{
+  list-style:none;
+  text-align:left;
+  margin-bottom:var(--sp-lg);
+}
+.pricing-features li{
+  padding:var(--sp-2xs) 0;
+  font-size:var(--fs-sm);
+  color:var(--text-secondary);
+  display:flex;
+  align-items:center;
+  gap:var(--sp-xs);
+}
+.pricing-features li .check{
+  color:var(--success);
+  font-weight:var(--fw-bold);
+  flex-shrink:0;
+}
+.pricing-features li .cross{
+  color:var(--text-muted);
+  flex-shrink:0;
+}
+.pricing-card .btn{
+  width:100%;
+  justify-content:center;
+}
+
+/* ===== CTA ===== */
+.cta-section{
+  background:var(--bg-secondary);
+  text-align:center;
+}
+.cta-header{
+  margin-bottom:var(--sp-lg);
+}
+.cta-form{
+  max-width:480px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:var(--sp-sm);
+}
+.form-row{
+  display:flex;
+  gap:var(--sp-sm);
+  flex-wrap:wrap;
+}
+.form-row input{
+  flex:1;
+  min-width:140px;
+  padding:var(--sp-xs) var(--sp-md);
+  border-radius:var(--radius-full);
+  border:1px solid var(--border-light);
+  background:var(--bg-card);
+  color:var(--text-primary);
+  font-size:var(--fs-base);
+  font-family:var(--ff-body);
+  transition:border-color var(--duration-fast) var(--ease-out);
+}
+.form-row input::placeholder{
+  color:var(--text-muted);
+}
+.form-row input:focus{
+  outline:none;
+  border-color:var(--accent);
+}
+.cta-form .btn{
+  width:100%;
+  justify-content:center;
+  padding:var(--sp-xs) var(--sp-lg);
+}
+.cta-note{
+  font-size:var(--fs-xs);
+  color:var(--text-muted);
+  margin-top:var(--sp-sm);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--bg-primary);
+  border-top:1px solid var(--border);
+  padding:var(--sp-xl) 0 var(--sp-lg);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:var(--sp-lg);
+  margin-bottom:var(--sp-lg);
+}
+.footer-col h4{
+  font-size:var(--fs-sm);
+  font-weight:var(--fw-semibold);
+  margin-bottom:var(--sp-sm);
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  color:var(--text-primary);
+}
+.footer-col ul{
+  list-style:none;
+}
+.footer-col ul li{
+  margin-bottom:var(--sp-2xs);
+}
+.footer-col ul a{
+  text-decoration:none;
+  color:var(--text-secondary);
+  font-size:var(--fs-sm);
+  transition:color var(--duration-fast) var(--ease-out);
+}
+.footer-col ul a:hover{
+  color:var(--accent);
+}
+.footer-bottom{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:var(--sp-sm);
+  padding-top:var(--sp-lg);
+  border-top:1px solid var(--border);
+  font-size:var(--fs-sm);
+  color:var(--text-muted);
+}
+.social-links{
+  display:flex;
+  gap:var(--sp-sm);
+}
+.social-links a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;height:36px;
+  border-radius:50%;
+  background:var(--bg-card);
+  color:var(--text-secondary);
+  text-decoration:none;
+  font-size:var(--fs-base);
+  transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out);
+}
+.social-links a:hover{
+  background:var(--accent-soft);
+  color:var(--accent);
+  transform:translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:767px){
+  .mobile-menu-btn{display:flex}
+  .nav-links{
+    position:fixed;
+    top:64px;left:0;right:0;
+    flex-direction:column;
+    background:var(--bg-primary);
+    border-bottom:1px solid var(--border);
+    padding:var(--sp-md);
+    gap:var(--sp-xs);
+    display:none;
+    box-shadow:var(--shadow-lg);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:var(--sp-xs) var(--sp-sm);width:100%}
+  .about-grid{grid-template-columns:1fr}
+  .about-visual{order:-1}
+  .features-grid{grid-template-columns:1fr}
+  .pricing-card.featured{transform:none}
+  .pricing-card.featured:hover{transform:translateY(-3px)}
+  .hero-stats{gap:var(--sp-lg)}
+  .form-row{flex-direction:column}
+  .form-row input{min-width:auto}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+
+@media(min-width:768px) and (max-width:1023px){
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .examples-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.fade-in{
+  animation:fadeInUp 0.6s var(--ease-out) forwards;
+}
+.delay-1{animation-delay:0.1s}
+.delay-2{animation-delay:0.2s}
+.delay-3{animation-delay:0.3s}
+.delay-4{animation-delay:0.4s}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity var(--duration-slow) var(--ease-out),transform var(--duration-slow) var(--ease-out);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== FOCUS VISIBLE ===== */
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+/* ===== SELECTION ===== */
+::selection{
+  background:var(--accent);
+  color:#fff;
+}
+
+/* ===== SMOOTH SCROLLBAR ===== */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg-primary)}
+::-webkit-scrollbar-thumb{background:var(--text-muted);border-radius:var(--radius-full)}
+::-webkit-scrollbar-thumb:hover{background:var(--text-secondary)}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header role="banner">
+  <nav class="container" aria-label="Main navigation">
+    <a href="#hero" class="logo" aria-label="Single HTML Page Builder home">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span>Single HTML</span>
+    </a>
+    <ul class="nav-links" id="navLinks" role="menubar">
+      <li role="none"><a href="#about" role="menuitem">About</a></li>
+      <li role="none"><a href="#features" role="menuitem">Features</a></li>
+      <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
+      <li role="none"><a href="#examples" role="menuitem">Examples</a></li>
+      <li role="none"><a href="#testimonials" role="menuitem">Testimonials</a></li>
+      <li role="none"><a href="#pricing" role="menuitem">Pricing</a></li>
+      <li role="none"><a href="#cta" role="menuitem">Get Started</a></li>
+    </ul>
+    <div class="nav-toggle-group">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
+        <span id="themeIcon" aria-hidden="true">&#9790;</span>
+      </button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="hero" aria-label="Hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="hero-badge">
+      <span aria-hidden="true">&#9889;</span>
+      <span>Zero Dependencies &middot; Pure HTML+CSS+JS</span>
+    </div>
+    <h1>
+      Build with<br>
+      <span class="highlight">Single HTML</span>
+    </h1>
+    <p class="tagline">
+      Generate clean, self-contained single HTML pages with all CSS and JavaScript inlined.
+      Built for fast prototypes, landing pages, and portable web content.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn btn-primary">&#8595; Start Building</a>
+      <a href="#features" class="btn btn-secondary">Explore Features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" aria-label="2.4 KB average output">2.4 KB</div>
+        <div class="stat-label">Avg Page Size</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" aria-label="Zero dependencies">0</div>
+        <div class="stat-label">Dependencies</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" aria-label="100% portable">100%</div>
+        <div class="stat-label">Portable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">About</span>
+      <h2 id="about-title" class="section-title">What Is Single HTML Page Builder?</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          <strong>Single HTML Page Builder</strong> is a lightweight utility that lets you create
+          complete, production-ready web pages as a single <code>.html</code> file &mdash; with every
+          line of CSS and JavaScript inlined. No external stylesheets, no script tags pointing to CDNs,
+          no build step. Just one file that works everywhere.
+        </p>
+        <p>
+          The philosophy is simple: <strong>less moving parts, fewer things to break.</strong>
+          Modern web development has become enormously complex &mdash; bundlers, transpilers,
+          dependency trees, node_modules folders that weigh gigabytes. Single HTML flips that
+          completely. You write semantic HTML, style it with clean CSS, add behaviour with
+          vanilla JS, and you&rsquo;re done.
+        </p>
+        <p>
+          It&rsquo;s perfect for landing pages, prototypes, coming-soon screens, error pages,
+          documentation cards, micro-sites, email templates, and any situation where you want
+          a page that loads instantly and works anywhere.
+        </p>
+      </div>
+      <div class="about-visual reveal">
+        <div class="code-preview" aria-label="Code preview showing inlined HTML structure">
+          <div><span class="comment">&lt;!-- single-file.html --&gt;</span></div>
+          <div><span class="tag">&lt;!DOCTYPE html&gt;</span></div>
+          <div><span class="tag">&lt;html&gt;</span></div>
+          <div>  <span class="tag">&lt;head&gt;</span></div>
+          <div>    <span class="tag">&lt;style&gt;</span></div>
+          <div>      <span class="comment">/* All CSS inlined */</span></div>
+          <div>      body { ... }</div>
+          <div>      .header { ... }</div>
+          <div>    <span class="tag">&lt;/style&gt;</span></div>
+          <div>  <span class="tag">&lt;/head&gt;</span></div>
+          <div>  <span class="tag">&lt;body&gt;</span></div>
+          <div>    <span class="tag">&lt;h1&gt;</span>Hello World<span class="tag">&lt;/h1&gt;</span></div>
+          <div>    <span class="tag">&lt;script&gt;</span></div>
+          <div>      <span class="comment">// All JS inlined</span></div>
+          <div>      console.log(&quot;<span class="string">ready</span>&quot;);</div>
+          <div>    <span class="tag">&lt;/script&gt;</span></div>
+          <div>  <span class="tag">&lt;/body&gt;</span></div>
+          <div><span class="tag">&lt;/html&gt;</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" class="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="features-header reveal">
+      <span class="section-label">Features</span>
+      <h2 id="features-title" class="section-title">Everything You Need, Nothing You Don&rsquo;t</h2>
+      <p class="section-subtitle">Purpose-built for simplicity, speed, and portability.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#128203;</div>
+        <h3>Inlined Everything</h3>
+        <p>All CSS goes in a single <code>&lt;style&gt;</code> block and all JS in one <code>&lt;script&gt;</code> tag. No external files to manage.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#128274;</div>
+        <h3>Zero Dependencies</h3>
+        <p>No npm, no bundlers, no build tooling. Just a text editor and a browser. Your page works immediately.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#9889;</div>
+        <h3>Instant Delivery</h3>
+        <p>A single HTTP request loads everything. No waterfall of CSS, JS, font, and image requests slowing you down.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#128260;</div>
+        <h3>Lightweight &amp; Fast</h3>
+        <p>Typical pages are 2&ndash;5 KB. No framework overhead, no unused CSS, no megabytes of dependencies.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#9998;</div>
+        <h3>Easy Editing</h3>
+        <p>Open any single HTML file in any editor and see exactly what you get. No config files, no obscure build errors.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#128230;</div>
+        <h3>One-Click Export</h3>
+        <p>Design visually and export a single file. Perfect for handing off to clients, sharing via email, or deploying anywhere.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#127760;</div>
+        <h3>Universally Portable</h3>
+        <p>Works on every browser, every device. No module resolution, no polyfill hunting, no &ldquo;works on my machine.&rdquo;</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">&#128200;</div>
+        <h3>Template Ready</h3>
+        <p>Start from a curated library of templates or create your own. Either way, you&rsquo;re minutes away from a live page.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" class="how-it-works" aria-labelledby="how-title">
+  <div class="container">
+    <div class="how-header reveal">
+      <span class="section-label">Workflow</span>
+      <h2 id="how-title" class="section-title">How It Works</h2>
+      <p class="section-subtitle">Four simple steps from idea to a live single-file page.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number" aria-hidden="true">1</div>
+        <h3>Write Your Content</h3>
+        <p>Drop in your HTML &mdash; headings, paragraphs, images, forms. Semantic markup with no restrictions.</p>
+        <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number" aria-hidden="true">2</div>
+        <h3>Pick a Template</h3>
+        <p>Choose from clean starter templates or start blank. Each template is itself a single HTML file.</p>
+        <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number" aria-hidden="true">3</div>
+        <h3>Customise Styles</h3>
+        <p>Tweak CSS variables, colours, typography, and layout. See changes instantly with live preview.</p>
+        <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number" aria-hidden="true">4</div>
+        <h3>Generate &amp; Download</h3>
+        <p>Export a pristine, self-contained HTML file. No build artefacts, no extra files &mdash; just your page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXAMPLES ===== -->
+<section id="examples" class="examples" aria-labelledby="examples-title">
+  <div class="container">
+    <div class="examples-header reveal">
+      <span class="section-label">Showcase</span>
+      <h2 id="examples-title" class="section-title">Pages You Can Build</h2>
+      <p class="section-subtitle">Real examples of single-file pages generated with the tool.</p>
+    </div>
+    <div class="examples-grid">
+      <article class="example-card reveal">
+        <div class="example-mockup mockup-landing">
+          <div style="text-align:center">
+            <div style="font-size:var(--fs-xl);margin-bottom:var(--sp-xs);font-weight:var(--fw-bold);letter-spacing:-0.02em">LaunchPad</div>
+            <div class="mockup-desc">Your product deserves a great landing page.</div>
+            <div class="mockup-cta" aria-hidden="true">Get Early Access &#8594;</div>
+            <div style="margin-top:var(--sp-sm);display:flex;gap:var(--sp-xs);justify-content:center">
+              <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent)"></span>
+              <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2)"></span>
+              <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2)"></span>
+            </div>
+          </div>
+        </div>
+        <div class="example-body">
+          <h3>Landing Page</h3>
+          <p>A polished product landing page with hero, features, testimonials, and CTA &mdash; all in one 3 KB file.</p>
+        </div>
+      </article>
+      <article class="example-card reveal">
+        <div class="example-mockup mockup-coming">
+          <div class="mockup-icon" aria-hidden="true">&#9200;</div>
+          <div class="mockup-title">Something Big Is Coming</div>
+          <div class="mockup-desc">We&rsquo;re putting the finishing touches on our new platform.</div>
+          <div class="mockup-bar" aria-hidden="true"><div class="mockup-bar-fill"></div></div>
+          <div style="margin-top:var(--sp-xs);font-size:var(--fs-xs);color:var(--text-muted)">Notify me when it launches &rarr;</div>
+        </div>
+        <div class="example-body">
+          <h3>Coming Soon Page</h3>
+          <p>A striking pre-launch page with email signup, countdown timer, and social links &mdash; zero dependencies.</p>
+        </div>
+      </article>
+      <article class="example-card reveal">
+        <div class="example-mockup mockup-error">
+          <div class="mockup-code" aria-hidden="true">404</div>
+          <div class="mockup-title">Page Not Found</div>
+          <div class="mockup-desc">The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.</div>
+          <div style="margin-top:var(--sp-sm);padding:var(--sp-2xs) var(--sp-sm);background:rgba(249,115,22,0.2);border-radius:var(--radius-full);font-size:var(--fs-xs);color:var(--accent);display:inline-block" aria-hidden="true">&#8592; Back to Home</div>
+        </div>
+        <div class="example-body">
+          <h3>Error Page</h3>
+          <p>A custom 404 page that matches your brand &mdash; with search, navigation, and a bit of personality.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="section-label">Testimonials</span>
+      <h2 id="testimonials-title" class="section-title">Loved by Developers</h2>
+      <p class="section-subtitle">What our users are saying about Single HTML Page Builder.</p>
+    </div>
+    <div class="testimonials-grid">
+      <blockquote class="testimonial-card reveal">
+        <p class="testimonial-text">
+          I built a landing page for my side project in 15 minutes. No build config, no dependency hell,
+          no &ldquo;it works on my machine.&rdquo; Just a single file I could email to my client. Game changer.
+        </p>
+        <footer>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">SK</div>
+            <div class="testimonial-info">
+              <div class="name">Sarah Kim</div>
+              <div class="role">Independent Developer</div>
+            </div>
+          </div>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial-card reveal">
+        <p class="testimonial-text">
+          We use Single HTML for all our internal tool dashboards and micro-sites. The fact that a single
+          file can replace an entire React app with webpack config is both hilarious and liberating.
+        </p>
+        <footer>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">MR</div>
+            <div class="testimonial-info">
+              <div class="name">Marcus Rivera</div>
+              <div class="role">Frontend Lead at Stackly</div>
+            </div>
+          </div>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial-card reveal">
+        <p class="testimonial-text">
+          I teach web development and this tool is perfect for students. It strips away all the tooling
+          complexity and lets them focus on HTML, CSS, and JS. Every beginner should start here.
+        </p>
+        <footer>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">EJ</div>
+            <div class="testimonial-info">
+              <div class="name">Dr. Elena Johansson</div>
+              <div class="role">Computer Science Professor</div>
+            </div>
+          </div>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing" class="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <span class="section-label">Pricing</span>
+      <h2 id="pricing-title" class="section-title">Choose Your Plan</h2>
+      <p class="section-subtitle">Start free, upgrade when you need more power.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <h3>Free</h3>
+        <div class="pricing-price">$0 <span>/ lifetime</span></div>
+        <p class="pricing-desc">Perfect for trying it out and small projects.</p>
+        <ul class="pricing-features">
+          <li><span class="check" aria-hidden="true">&#10003;</span> Unlimited public pages</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> 5 templates</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> Manual export</li>
+          <li><span class="cross" aria-hidden="true">&mdash;</span> Custom domains</li>
+          <li><span class="cross" aria-hidden="true">&mdash;</span> Priority support</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary">Get Started Free</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge">Most Popular</div>
+        <h3>Pro</h3>
+        <div class="pricing-price">$12 <span>/ month</span></div>
+        <p class="pricing-desc">For professionals who need more flexibility.</p>
+        <ul class="pricing-features">
+          <li><span class="check" aria-hidden="true">&#10003;</span> Unlimited public pages</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> 50+ templates</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> One-click export</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> Custom domains</li>
+          <li><span class="cross" aria-hidden="true">&mdash;</span> Priority support</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Start Pro</a>
+      </div>
+      <div class="pricing-card reveal">
+        <h3>Team</h3>
+        <div class="pricing-price">$29 <span>/ month</span></div>
+        <p class="pricing-desc">For teams and agencies building at scale.</p>
+        <ul class="pricing-features">
+          <li><span class="check" aria-hidden="true">&#10003;</span> Unlimited pages</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> All templates &amp; pro features</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> Collaborative editing</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> Custom domains</li>
+          <li><span class="check" aria-hidden="true">&#10003;</span> Priority support</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section id="cta" class="cta-section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-header reveal">
+      <span class="section-label">Get Started</span>
+      <h2 id="cta-title" class="section-title">Ready to Build Something Great?</h2>
+      <p class="section-subtitle">Join thousands of developers shipping single-file pages. No sign-up required to start &mdash; just download and go.</p>
+    </div>
+    <form class="cta-form reveal" id="signupForm" novalidate aria-label="Sign up for early access">
+      <div class="form-row">
+        <input type="text" id="ctaName" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+        <input type="email" id="ctaEmail" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email address">
+      </div>
+      <button type="submit" class="btn btn-primary">Get Early Access &#8594;</button>
+      <p class="cta-note">No spam. Unsubscribe anytime. Your data stays yours.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Templates</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Single HTML Page Builder. All rights reserved.</span>
+      <div class="social-links" aria-label="Social media links">
+        <a href="#" aria-label="GitHub" title="GitHub"><span aria-hidden="true">&#120421;</span></a>
+        <a href="#" aria-label="Twitter / X" title="Twitter"><span aria-hidden="true">&#120143;</span></a>
+        <a href="#" aria-label="LinkedIn" title="LinkedIn"><span aria-hidden="true">&#119964;</span></a>
+        <a href="#" aria-label="YouTube" title="YouTube"><span aria-hidden="true">&#9654;</span></a>
+      </div>
+    </div>
+    <div style="margin-top:var(--sp-sm);text-align:center;font-size:var(--fs-xs);color:var(--text-muted)">
+      Portfolio page &mdash; not a real product.
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+(function() {
+  'use strict';
+
+  /* ---- Theme Toggle ---- */
+  const html = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+
+  function getPreferredTheme() {
+    const stored = localStorage.getItem('theme');
+    if (stored === 'dark' || stored === 'light') return stored;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    themeIcon.textContent = theme === 'dark' ? '\u2600' : '\u263E';
+    themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    themeToggle.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  setTheme(getPreferredTheme());
+
+  themeToggle.addEventListener('click', function() {
+    const current = html.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  /* Listen for OS preference changes */
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+    if (!localStorage.getItem('theme')) {
+      setTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+
+  /* ---- Mobile Menu ---- */
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  mobileBtn.addEventListener('click', function() {
+    const open = navLinks.classList.toggle('open');
+    mobileBtn.setAttribute('aria-expanded', open);
+    mobileBtn.innerHTML = open ? '<span aria-hidden="true">&#10005;</span>' : '<span aria-hidden="true">&#9776;</span>';
+  });
+
+  /* Close nav on link click (mobile) */
+  navLinks.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('open');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      mobileBtn.innerHTML = '<span aria-hidden="true">&#9776;</span>';
+    });
+  });
+
+  /* Close nav on Escape key */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      mobileBtn.innerHTML = '<span aria-hidden="true">&#9776;</span>';
+      mobileBtn.focus();
+    }
+  });
+
+  /* ---- Scroll Reveal ---- */
+  const revealElements = document.querySelectorAll('.reveal');
+
+  function checkReveal() {
+    const windowHeight = window.innerHeight;
+    revealElements.forEach(function(el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < windowHeight - 60) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkReveal, { passive: true });
+  window.addEventListener('resize', checkReveal, { passive: true });
+  checkReveal();
+
+  /* ---- Sign-up Form (placeholder) ---- */
+  const form = document.getElementById('signupForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('ctaName').value.trim();
+    const email = document.getElementById('ctaEmail').value.trim();
+
+    if (!name || !email) {
+      alert('Please fill in both your name and email.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    alert('Thanks for signing up, ' + name + '! You\'ll hear from us soon. (This is a demo — no data is stored.)');
+    form.reset();
+  });
+
+  /* ---- Smooth scroll for anchor links (fallback for older browsers) ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
